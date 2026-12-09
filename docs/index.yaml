@@ -1,0 +1,336 @@
+apiVersion: v1
+entries:
+  dolphin-operator:
+  - apiVersion: v2
+    appVersion: 1.17.3
+    created: "2026-12-09T14:49:39.48229-08:00"
+    description: Add DEC AddMissionWebHook and EventRecorder
+    digest: 499165973d2c0bab5369f4d038b1b190eb53f4807ebef6265ecd5cc12f36080d
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator-0.3.2.tgz
+    version: 0.3.2
+  - apiVersion: v2
+    appVersion: 1.17.2
+    created: "2026-12-09T14:49:39.491152-08:00"
+    description: Fix hostnetwork enablement; Reject TCP/UDP Route enabling hostnetwork
+    digest: 248290d98074786d7fa5fe17fef8c2eba27658b5b6741a1f775bc45a2e56aed0
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.3.1.tgz
+    version: 0.3.1
+  - apiVersion: v2
+    appVersion: 1.17.1
+    created: "2026-12-09T14:49:39.490935-08:00"
+    description: Fix operator with tlsroute, tcproute, udproute test data
+    digest: a11459edbfeb9d44ab6f97e2715b0a973c3d40cc419b8aa882a4edb86d4ada8b
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
+    appVersion: 1.17.0
+    created: "2026-12-09T14:49:39.490674-08:00"
+    description: Fix more for httproute wrong configuration cases
+    digest: 5cef521570e5d496d573d3b4531fd5984ff8d875ee81d72e6a4553a355e2125e
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.2.9.tgz
+    version: 0.2.9
+  - apiVersion: v2
+    appVersion: 1.16.9
+    created: "2026-12-09T14:49:39.490263-08:00"
+    description: Fix httproute wrong configuration error cases
+    digest: 35cdf23141234129c4175cf124c5bee93824bd128090c49c66ee467a6c5ead42
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.2.8.tgz
+    version: 0.2.8
+  - apiVersion: v2
+    appVersion: 1.16.8
+    created: "2026-12-09T14:49:39.490013-08:00"
+    description: Fix grpc/backendtlspolicy feature corner cases
+    digest: 68a00e5428dae8e7a0adefa3f827eeef6d984938bee5a9fb280cf0440aee78e5
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.2.7.tgz
+    version: 0.2.7
+  - apiVersion: v2
+    appVersion: 1.16.7
+    created: "2026-12-09T14:49:39.489767-08:00"
+    description: Fix gateway handle multiple https/tls ports
+    digest: 47bf2f321992370521341f0c6266ad868a3d33dfd8524ade618bf2028123c23c
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.2.6.tgz
+    version: 0.2.6
+  - apiVersion: v2
+    appVersion: 1.16.6
+    created: "2026-12-09T14:49:39.489527-08:00"
+    description: Refine gateway controller quality
+    digest: cd22daaad97f2fd5e55d9cd1dacee3ef160477689a9d09ae52f4b0767bac63b1
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.2.5.tgz
+    version: 0.2.5
+  - apiVersion: v2
+    appVersion: 1.16.5
+    created: "2026-12-09T14:49:39.48928-08:00"
+    description: Refine gateway controller quality
+    digest: 83c2dfe1b800d0c77ac5c972e243e817488c7e927ac6c504141915ff9ce0b6df
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.2.4.tgz
+    version: 0.2.4
+  - apiVersion: v2
+    appVersion: 1.16.4
+    created: "2026-12-09T14:49:39.489041-08:00"
+    description: fix ingress translator
+    digest: fd6993247140847d65a0ba28738958b6721c2b39d3c77925bead4fdbdaa4a93f
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.2.3.tgz
+    version: 0.2.3
+  - apiVersion: v2
+    appVersion: 1.16.3
+    created: "2026-12-09T14:49:39.488794-08:00"
+    description: fix ingress translator
+    digest: 7b1266acca11f27aa90ed84b324e268da5e8b893809fae507dcd48bf833f6035
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.2.2.tgz
+    version: 0.2.2
+  - apiVersion: v2
+    appVersion: 1.16.3
+    created: "2026-12-09T14:49:39.488584-08:00"
+    description: apply one operator instance on the cluster
+    digest: af90978f9d5bcb60584fca3f3d7bc4ab5e1cd8d304d037f03741996eb077e146
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.2.1.tgz
+    version: 0.2.1
+  - apiVersion: v2
+    appVersion: 1.16.3
+    created: "2026-12-09T14:49:39.488337-08:00"
+    description: ingress and gatewayapi operator apply dolphinenvoyconfig CR and convert
+      them into ciliumenvoyconfig \ for data plane cilium envoy consume
+    digest: 38e54005fb48e78b859ebeb0c8fc949e3baf38ae1da58bdc72e68c9fd714621e
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
+    appVersion: 1.16.2
+    created: "2026-12-09T14:49:39.488073-08:00"
+    description: A Helm chart for Kubernetes dolphin operator
+    digest: 8ad4947a17dc869fc617abf9e12eb657e6f50d45e4a6f1a200562732650433d8
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.1.9.tgz
+    version: 0.1.9
+  - apiVersion: v2
+    appVersion: 1.16.2
+    created: "2026-12-09T14:49:39.487801-08:00"
+    description: A Helm chart for Kubernetes dolphin operator
+    digest: dec716fd6db968a5d30815846c1fba57e85539511f781d5b39ba77d2d2002f4d
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.1.8.tgz
+    version: 0.1.8
+  - apiVersion: v2
+    appVersion: 1.16.1
+    created: "2026-12-09T14:49:39.487494-08:00"
+    description: A Helm chart for Kubernetes dolphin operator
+    digest: ff90accaf04296a37e27915e399af1f78e1c8a3ce241a438bd3a5840b56bce44
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.1.7.tgz
+    version: 0.1.7
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2026-12-09T14:49:39.487206-08:00"
+    description: A Helm chart for Kubernetes dolphin operator
+    digest: 7f14e7a2ac920ce3bd62a59bdd0da112bc8303a9c4569ef3a4f7e6e523f02a4f
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.1.6.tgz
+    version: 0.1.6
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2026-12-09T14:49:39.486896-08:00"
+    description: A Helm chart for Kubernetes dolphin operator
+    digest: 87eb9467dca53d08c7d95e85ddc47937c050420af5490820d8e5d763f1ff6f4f
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.1.5.tgz
+    version: 0.1.5
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2026-12-09T14:49:39.486571-08:00"
+    description: A Helm chart for Kubernetes
+    digest: c907a77cbe0f037c4c25e50d0d8ce0370ef99fe55baaee3988e1e3622b857ebd
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.1.4.tgz
+    version: 0.1.4
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2026-12-09T14:49:39.486244-08:00"
+    description: A Helm chart for Kubernetes
+    digest: cac21ac47b7ec56f128e6574e7c20d4d0a42678b3746986a1b41ecb93dbac911
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.1.2.tgz
+    version: 0.1.2
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2026-12-09T14:49:39.484839-08:00"
+    description: A Helm chart for Kubernetes
+    digest: c28bf4267a8566b01b7b93746f96feef8bd8aaf42b58a69b3955211f61d79fa9
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2026-12-09T14:49:39.484601-08:00"
+    description: A Helm chart for Kubernetes
+    digest: 806f20ee015339d606424abf4a5acbdcafbace21d50f81162481cc6f87475e91
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.1.0.tgz
+    version: 0.1.0
+  fullstack-app:
+  - apiVersion: v2
+    appVersion: 1.0.1
+    created: "2026-12-09T14:49:39.494099-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: 80b0e6672d1abadf2ccc80aa499dc13a153a138036674cedf16bf7f2c4e96ed5
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.2.1.tgz
+    version: 0.2.1
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T14:49:39.493897-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: 68d04f082b0e98ac6f1679f70dd1307787bc1fb5e9f3e745841fa989f8b9a383
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T14:49:39.493672-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: 1e5edcc6275b20031b6e4726a8b038240196b98bfc521ac8df32c2aeddf7bcb1
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.1.9.tgz
+    version: 0.1.9
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T14:49:39.493466-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: 0751d8c1f619bd823fc62054e8b7bf6e410aa73b48e2920a5af13792dfeda719
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.1.8.tgz
+    version: 0.1.8
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T14:49:39.493231-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: 960956195f792a2c8d096ef2f44f67a28462c86863d233fde69fe114544c4e8d
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.1.7.tgz
+    version: 0.1.7
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T14:49:39.492998-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: c832edcdd13d93e0da02f32f58ffd49667a4142b47af068f2eae0217582d5353
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.1.6.tgz
+    version: 0.1.6
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T14:49:39.492782-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: 895966823fe14fac2e59b9633eba8e7f39a8054bb7c3894dd49867538f786742
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.1.5.tgz
+    version: 0.1.5
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T14:49:39.492479-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: 54c36a3604aea193d78201197dba3303aa8d98e9e651d8eef6cff1ebaae33118
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.1.3.tgz
+    version: 0.1.3
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T14:49:39.491931-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: 2db5033c5290b828ff37160b2f9758e124fdbdd9a5556abeca8d8ba7ab013377
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.1.2.tgz
+    version: 0.1.2
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T14:49:39.491613-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: f4bf36264b4db986f48d49a36400f090fcdce4be499806067b2936d2148df105
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T14:49:39.491376-08:00"
+    description: Helm chart for Django Full Stack Application
+    digest: e3d4b96cde0b11531170cb514c7c64bbb8ede11746048ce6e7a18998edbf3644
+    name: fullstack-app
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/fullstack-app/fullstack-app-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-09T14:49:39.4816-08:00"

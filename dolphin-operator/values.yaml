@@ -7,7 +7,7 @@ replicaCount: 1
 image:
   repository: docker.io/jimin1/dolphin-operator-generic
   pullPolicy: IfNotPresent
-  tag: "fin-quality"
+  tag: "064cd39d959bd1e162518e6e0253a4322f4023ce"
 
 enableGatewayApi: false 
 
