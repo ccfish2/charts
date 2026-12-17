@@ -9,6 +9,10 @@ data:
     {{ .Values.persistence.storageClass }}:
       hostDir: /mnt/disks/logs
       mountDir: /mnt/disks/logs
+      blockCleanerCommand:
+        - "/scripts/shred.sh"
+        - "2"
+        - "/scripts/dd_zero.sh"
       volumeMode: Filesystem
       fsType: ext4
 ---
@@ -53,8 +57,7 @@ subjects:
     name: {{ include "dolphin-operator.fullname" . }}-local-provisioner
     namespace: kube-system
 ---
-# Prepare the exact local-volume directory on every Linux node. The local
-# provisioner discovers directories below /mnt/disks/logs and creates PVs for them.
+# Ensure the local provisioner's volume root exists on every Linux node.
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -123,12 +126,17 @@ spec:
               mountPath: /mnt/disks/logs
             - name: provisioner-config
               mountPath: /etc/provisioner/config
+            - name: provisioner-scripts
+              mountPath: /mnt/helm/charts
       volumes:
         - name: local-disks
           hostPath:
             path: /mnt/disks/logs
             type: DirectoryOrCreate
         - name: provisioner-config
+          configMap:
+            name: {{ include "dolphin-operator.fullname" . }}-local-provisioner-config
+        - name: provisioner-scripts
           configMap:
             name: {{ include "dolphin-operator.fullname" . }}-local-provisioner-config
 {{- end }}

@@ -1,1 +1,6 @@
 
+
+Local log persistence:
+- The StatefulSet creates a PVC from volumeClaimTemplates.
+- The local-volume-provisioner DaemonSet discovers node-local directories and creates PVs dynamically.
+- Check `kubectl get pv` and `kubectl get pvc -n {{ .Release.Namespace }}` if the pod remains Pending.
