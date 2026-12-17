@@ -83,8 +83,9 @@ spec:
           image: busybox:1.36
           command: ["sh", "-c", "mkdir -p /mnt/disks/logs/pv && sleep 360000"]
           volumeMounts:
-            - name: logs
-              mountPath: /mnt/disks/logs
+            - mountPath: /mnt/disks/logs
+              name: local-disks
+              mountPropagation: HostToContainer
       volumes:
         - name: logs
           hostPath:
