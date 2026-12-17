@@ -99,7 +99,7 @@ spec:
           mountPath: /tmp/dolphin/config-map
           readOnly: true
         - name: log-volume
-          mountPath: /app/logs
+          mountPath: /tmp/logs
       dnsPolicy: ClusterFirst
       nodeSelector:
         kubernetes.io/os: linux
@@ -113,20 +113,21 @@ spec:
         configMap:
           name: {{ .Values.configMap.name | default "dolphin-config" }}
           defaultMode: 420
-    {{- if eq .Values.env "kind" }}
+    {{- if not .Values.persistence.enabled }}
       - name: log-volume
         hostPath:
-          path: /mnt/disks/logs/pv
-          type: Directory
+          path: {{ .Values.persistence.hostPath | quote }}
+          type: DirectoryOrCreate
     {{- end }}
-  {{- if eq .Values.env "bare-metal" }}
+  {{- if .Values.persistence.enabled }}
   volumeClaimTemplates:
     - metadata:
         name: log-volume
       spec:
-        accessModes: [ "ReadWriteOnce" ]
-        storageClassName: {{ .Values.storage.className }}
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: {{ .Values.persistence.storageClass | quote }}
         resources:
           requests:
-            storage: {{ .Values.storage.size }}
+            storage: {{ .Values.persistence.size | quote }}
   {{- end }}

@@ -55,3 +55,12 @@ configMap:
     procfs: /host/proc
     tunnel-protocol: vxlan
     tunnel-source-port-range: 0-0
+persistence:
+  enabled: true
+  storageClass: local-storage
+  size: 500Mi
+  hostPath: /mnt/disks/logs/pv
+  provisioner:
+    enabled: true
+    image: quay.io/external_storage/local-volume-provisioner:latest
+    imagePullPolicy: IfNotPresent

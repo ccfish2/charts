@@ -1,0 +1,134 @@
+{{- if and .Values.persistence.enabled .Values.persistence.provisioner.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "dolphin-operator.fullname" . }}-local-provisioner-config
+  namespace: kube-system
+data:
+  storageClassMap: |
+    {{ .Values.persistence.storageClass }}:
+      hostDir: /mnt/disks/logs
+      mountDir: /mnt/disks/logs
+      volumeMode: Filesystem
+      fsType: ext4
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: {{ .Values.persistence.storageClass }}
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: WaitForFirstConsumer
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "dolphin-operator.fullname" . }}-local-provisioner
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "dolphin-operator.fullname" . }}-local-provisioner
+rules:
+  - apiGroups: [""]
+    resources: ["persistentvolumes"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "dolphin-operator.fullname" . }}-local-provisioner
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ include "dolphin-operator.fullname" . }}-local-provisioner
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "dolphin-operator.fullname" . }}-local-provisioner
+    namespace: kube-system
+---
+# Prepare the exact local-volume directory on every Linux node. The local
+# provisioner discovers directories below /mnt/disks/logs and creates PVs for them.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: {{ include "dolphin-operator.fullname" . }}-log-dir-init
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/name: dolphin-log-dir-init
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: dolphin-log-dir-init
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: dolphin-log-dir-init
+    spec:
+      nodeSelector:
+        kubernetes.io/os: linux
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: directory-holder
+          image: busybox:1.36
+          command: ["sh", "-c", "mkdir -p /mnt/disks/logs/pv && sleep 360000"]
+          volumeMounts:
+            - name: logs
+              mountPath: /mnt/disks/logs
+      volumes:
+        - name: logs
+          hostPath:
+            path: /mnt/disks/logs
+            type: DirectoryOrCreate
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: {{ include "dolphin-operator.fullname" . }}-local-volume-provisioner
+  namespace: kube-system
+  labels:
+    app: {{ include "dolphin-operator.fullname" . }}-local-volume-provisioner
+spec:
+  selector:
+    matchLabels:
+      app: {{ include "dolphin-operator.fullname" . }}-local-volume-provisioner
+  template:
+    metadata:
+      labels:
+        app: {{ include "dolphin-operator.fullname" . }}-local-volume-provisioner
+    spec:
+      serviceAccountName: {{ include "dolphin-operator.fullname" . }}-local-provisioner
+      nodeSelector:
+        kubernetes.io/os: linux
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: provisioner
+          image: {{ .Values.persistence.provisioner.image | quote }}
+          imagePullPolicy: {{ .Values.persistence.provisioner.imagePullPolicy }}
+          env:
+            - name: MY_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          volumeMounts:
+            - name: local-disks
+              mountPath: /mnt/disks/logs
+            - name: provisioner-config
+              mountPath: /etc/provisioner/config
+      volumes:
+        - name: local-disks
+          hostPath:
+            path: /mnt/disks/logs
+            type: DirectoryOrCreate
+        - name: provisioner-config
+          configMap:
+            name: {{ include "dolphin-operator.fullname" . }}-local-provisioner-config
+{{- end }}
