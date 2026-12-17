@@ -1,37 +1,41 @@
-# controller-charts
-helm charts of dolphin-operator
+# Dolphin Helm charts
 
-# how to update
-cd dolphin-operator
+This repository contains independently deployable Helm charts:
 
-helm package .
+- `dolphin-operator`: centralized Dolphin operator and NetworkPolicy controller.
+- `dolphin-node-agent`: node-local NetworkPolicy enforcement DaemonSet. Each Pod has a Node Agent container and an Envoy sidecar container.
 
-mv dolphin-operator-0.1.0.tgz ../docs/dolphin-operator/
+## Install the operator
 
-helm repo index ../docs/dolphin-operator --url https://ccfish2.github.io/charts/dolphin-operator
+```bash
+helm upgrade --install dolphin-operator ./dolphin-operator \
+  --namespace dolphin --create-namespace
+```
 
-cd ..
+The operator chart exposes its NetworkPolicy controller gRPC endpoint through a ClusterIP Service on port `50051` by default. Configure `networkPolicyController.enabled=false` to disable it. The current controller gRPC server is leader-scoped and the Service is not leader-aware, so keep `replicaCount: 1` while using the Node Agent.
 
-git add docs/dolphin-operator/
+## Install the Node Agent
 
-git commit -m "Fix: add service.port to values.yaml"
+Build and publish a multi-architecture Node Agent image first, then install the independent chart:
 
-git push origin
+```bash
+helm upgrade --install dolphin-node-agent ./dolphin-node-agent \
+  --namespace dolphin \
+  --set image.tag=<node-agent-image-tag>
+```
 
-# often used command
-helm repo add dolphin-operator https://ccfish2.github.io/charts/dolphin-operator/
+By default, the Node Agent connects to `dolphin-operator.dolphin.svc.cluster.local:50051`. If the operator uses a different Helm release name or namespace, override `controller.serviceName` and `controller.namespace`, or set `controller.address` directly.
 
-helm repo update
+See each chart's README and values file for configuration and operational limitations.
 
-helm install dolphin-operator dolphin-operator/dolphin-operator --namespace dolphin --create-namespace
+## Package and publish
 
-helm upgrade --install dolphin-operator dolphin-operator/dolphin-operator -f values.yaml --namespace dolphin --create-namespace
+```bash
+helm package dolphin-operator --destination docs/dolphin-operator
+helm repo index docs/dolphin-operator \
+  --url https://ccfish2.github.io/charts/dolphin-operator
 
-helm uninstall dolphin-operator dolphin-operator/dolphin-operator -n dolphin
-
-helm upgrade dolphin-operator ./dolphin-operator \
-  --set enableGatewayApi=false \
-  --set logController.enabled=false \
-  --set logController.s3bucket="s3://new-bucket" \
-  --namespace dolphin
-
+helm package dolphin-node-agent --destination docs/dolphin-node-agent
+helm repo index docs/dolphin-node-agent \
+  --url https://ccfish2.github.io/charts/dolphin-node-agent
+```

@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: operator-dolphin
-  namespace: dolphin
+  namespace: {{ .Release.Namespace }}
   labels:
     component: dolphin-operator
 spec:
@@ -40,6 +40,14 @@ spec:
           hostPort: 9953
           name: prometheus
           protocol: TCP
+        - containerPort: 9553
+          name: http
+          protocol: TCP
+        {{- if .Values.networkPolicyController.enabled }}
+        - containerPort: {{ .Values.networkPolicyController.grpcPort }}
+          name: np-grpc
+          protocol: TCP
+        {{- end }}
         livenessProbe:
           failureThreshold: 3
           httpGet:
@@ -65,6 +73,12 @@ spec:
         - /usr/bin/dolphin-operator
         - "--ingress-default-lb-mode={{ .Values.ingressController.loadbalancerMode | default "dedicated" }}"
         - "--enable-gateway-api={{ .Values.gatewayAPI.enabled | default "true" }}"
+        {{- if .Values.networkPolicyController.enabled }}
+        - "--enable-network-policy-controller=true"
+        - "--network-policy-agent-listen-address={{ .Values.networkPolicyController.listenAddress }}"
+        {{- else }}
+        - "--enable-network-policy-controller=false"
+        {{- end }}
         env:
         - name: K8S_NODE_NAME
           valueFrom:
