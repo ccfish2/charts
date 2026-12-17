@@ -87,7 +87,7 @@ spec:
               name: local-disks
               mountPropagation: HostToContainer
       volumes:
-        - name: logs
+        - name: local-disks
           hostPath:
             path: /mnt/disks/logs
             type: DirectoryOrCreate
