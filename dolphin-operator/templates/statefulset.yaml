@@ -29,8 +29,6 @@ spec:
               matchLabels:
                 io.dolphin/app: operator
             topologyKey: kubernetes.io/hostname
-      imagePullSecrets:
-        - name: quay-secret
       containers:
       - name: dolphin-operator
         image: {{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}
