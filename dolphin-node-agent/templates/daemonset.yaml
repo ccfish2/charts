@@ -1,0 +1,104 @@
+{{- if not .Values.hostNetwork -}}
+{{- fail "hostNetwork must be true because the Node Agent manages host nftables" -}}
+{{- end -}}
+{{- $controllerNamespace := default .Release.Namespace .Values.controller.namespace -}}
+{{- $controllerAddress := .Values.controller.address -}}
+{{- if not $controllerAddress -}}
+{{- $controllerAddress = printf "%s.%s.svc.cluster.local:%v" .Values.controller.serviceName $controllerNamespace .Values.controller.grpcPort -}}
+{{- end -}}
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: {{ include "dolphin-node-agent.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "dolphin-node-agent.labels" . | nindent 4 }}
+spec:
+  updateStrategy:
+    {{- toYaml .Values.updateStrategy | nindent 4 }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "dolphin-node-agent.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "dolphin-node-agent.name" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: node-agent
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      hostNetwork: {{ .Values.hostNetwork }}
+      dnsPolicy: {{ ternary "ClusterFirstWithHostNet" "ClusterFirst" .Values.hostNetwork }}
+      automountServiceAccountToken: false
+      priorityClassName: {{ .Values.priorityClassName | quote }}
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      nodeSelector:
+        {{- toYaml .Values.nodeSelector | nindent 8 }}
+      tolerations:
+        {{- toYaml .Values.tolerations | nindent 8 }}
+      containers:
+        - name: node-agent
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: CONTROLLER_ADDRESS
+              value: {{ $controllerAddress | quote }}
+            - name: NFT_BINARY
+              value: {{ .Values.nftables.binary | quote }}
+            - name: NFTABLES_DRY_RUN
+              value: {{ .Values.nftables.dryRun | quote }}
+            - name: ENVOY_ADMIN_ADDRESS
+              value: {{ printf "http://%s:%v" .Values.envoy.admin.address .Values.envoy.admin.port | quote }}
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+              add: ["NET_ADMIN"]
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+        {{- if .Values.envoy.enabled }}
+        - name: envoy
+          image: "{{ .Values.envoy.image.repository }}:{{ .Values.envoy.image.tag }}"
+          imagePullPolicy: {{ .Values.envoy.image.pullPolicy }}
+          args: ["-c", "/etc/envoy/envoy.yaml"]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          {{- with .Values.envoy.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            - name: envoy-bootstrap
+              mountPath: /etc/envoy
+              readOnly: true
+        {{- end }}
+      {{- if .Values.envoy.enabled }}
+      volumes:
+        - name: envoy-bootstrap
+          configMap:
+            name: {{ include "dolphin-node-agent.fullname" . }}-envoy
+            items:
+              - key: envoy.yaml
+                path: envoy.yaml
+      {{- end }}

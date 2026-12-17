@@ -1,0 +1,49 @@
+# Node Agent image. Publish a multi-architecture image for linux/amd64 and linux/arm64.
+image:
+  repository: docker.io/jimin1/dolphin-node-agent
+  tag: latest
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+# The default service name assumes the operator release is installed as
+# `dolphin-operator` in the same namespace. Override address for other setups.
+controller:
+  address: ""
+  serviceName: dolphin-operator
+  namespace: "" # defaults to this chart's release namespace
+  grpcPort: 50051
+
+nftables:
+  binary: nft
+  dryRun: false
+
+envoy:
+  enabled: true
+  image:
+    repository: envoyproxy/envoy
+    tag: distroless-v1.40-latest
+    pullPolicy: IfNotPresent
+  admin:
+    address: 127.0.0.1
+    port: 9901
+  resources: {}
+
+resources: {}
+
+# The agent needs host networking and NET_ADMIN to manage host nftables.
+hostNetwork: true
+priorityClassName: system-node-critical
+terminationGracePeriodSeconds: 30
+updateStrategy:
+  type: RollingUpdate
+
+nodeSelector:
+  kubernetes.io/os: linux
+tolerations:
+  - operator: Exists
+    effect: NoSchedule
+  - operator: Exists
+    effect: NoExecute
+
+podAnnotations: {}

@@ -1,0 +1,18 @@
+{{- if .Values.envoy.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "dolphin-node-agent.fullname" . }}-envoy
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "dolphin-node-agent.labels" . | nindent 4 }}
+data:
+  envoy.yaml: |
+    admin:
+      access_log_path: /dev/null
+      address:
+        socket_address:
+          address: {{ .Values.envoy.admin.address }}
+          port_value: {{ .Values.envoy.admin.port }}
+    static_resources: {}
+{{- end }}

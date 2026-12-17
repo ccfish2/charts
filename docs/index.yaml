@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   dolphin-operator:
   - apiVersion: v2
+    appVersion: "1.17.4"
+    created: "2026-12-16T17:30:44-08:00"
+    description: Dolphin operator with centralized NetworkPolicy controller.
+    digest: 390e6370dd36151566366df41ecf16d4f11e5a95e185e685f0067d00a407e522
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.3.5.tgz
+    version: 0.3.5
+  - apiVersion: v2
     appVersion: 1.17.3
     created: "2026-12-09T14:49:39.48229-08:00"
     description: Add DEC AddMissionWebHook and EventRecorder
@@ -221,6 +231,17 @@ entries:
     type: application
     urls:
     - https://ccfish2.github.io/charts/dolphin-operator/dolphin-operator/dolphin-operator-0.1.0.tgz
+    version: 0.1.0
+  dolphin-node-agent:
+  - apiVersion: v2
+    appVersion: "0.1.0"
+    created: "2026-12-16T17:30:44-08:00"
+    description: Node-local NetworkPolicy enforcement DaemonSet with Node Agent and Envoy sidecar.
+    digest: 423b031957a6124b8f9343377b50ca5b944f716dc113b46828c79ae2d46db2c6
+    name: dolphin-node-agent
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator/dolphin-node-agent/dolphin-node-agent-0.1.0.tgz
     version: 0.1.0
   fullstack-app:
   - apiVersion: v2

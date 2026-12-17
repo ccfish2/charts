@@ -1,0 +1,23 @@
+{{- $fullName := include "dolphin-operator.fullname" . -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $fullName }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "dolphin-operator.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    component: dolphin-operator
+  ports:
+    - name: http
+      port: {{ .Values.service.port }}
+      targetPort: http
+      protocol: TCP
+    {{- if .Values.networkPolicyController.enabled }}
+    - name: np-grpc
+      port: {{ .Values.networkPolicyController.grpcPort }}
+      targetPort: np-grpc
+      protocol: TCP
+    {{- end }}
