@@ -1,0 +1,16 @@
+{{- if .Values.rbac.create }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: dolphin-operator
+  labels:
+    {{- include "dolphin-operator.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: dolphin-operator
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "dolphin-operator.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+{{- end }}

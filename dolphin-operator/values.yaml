@@ -25,3 +25,10 @@ networkPolicyController:
   enabled: true
   grpcPort: 50051
   listenAddress: :50051
+
+# Service account and RBAC used by the operator.
+serviceAccount:
+  create: true
+  name: dolphin-operator
+rbac:
+  create: true

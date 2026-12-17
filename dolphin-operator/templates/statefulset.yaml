@@ -106,7 +106,7 @@ spec:
       priorityClassName: system-cluster-critical
       restartPolicy: Always
       schedulerName: default-scheduler
-      serviceAccountName: dolphin-operator
+      serviceAccountName: {{ include "dolphin-operator.serviceAccountName" . }}
       terminationGracePeriodSeconds: 30
       volumes:
       - name: dolphin-config-path
