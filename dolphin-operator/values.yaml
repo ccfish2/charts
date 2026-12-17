@@ -25,10 +25,33 @@ networkPolicyController:
   enabled: true
   grpcPort: 50051
   listenAddress: :50051
-
-# Service account and RBAC used by the operator.
 serviceAccount:
   create: true
   name: dolphin-operator
 rbac:
   create: true
+configMap:
+  create: true
+  name: dolphin-config
+  data:
+    Apps: '["App1", "App2"]'
+    LogRootPath: /tmp/logs
+    S3Bucket: dolphin-bucket
+    AWSRegion: us-west-2
+    enable-ipv4: 'true'
+    enable-ipv4-masquerade: 'true'
+    enable-ipv6: 'false'
+    enable-ipv6-masquerade: 'true'
+    enable-k8s-networkpolicy: 'true'
+    enable-k8s-terminating-endpoint: 'true'
+    nodePort.enabled: 'true'
+    nodeport-addresses: ''
+    operator-api-serve-addr: 127.0.0.1:9233
+    operator-prometheus-serve-addr: :9963
+    policy-cidr-match-mode: ''
+    policy-secrets-namespace: dolphin-secrets
+    policy-secrets-only-from-secrets-namespace: 'true'
+    preallocate-bpf-maps: 'false'
+    procfs: /host/proc
+    tunnel-protocol: vxlan
+    tunnel-source-port-range: 0-0

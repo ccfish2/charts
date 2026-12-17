@@ -91,7 +91,7 @@ spec:
         - name: DOLPHIN_DEBUG
           valueFrom:
             configMapKeyRef:
-              name: dolphin-config
+              name: {{ .Values.configMap.name | default "dolphin-config" }}
               key: debug
               optional: true
         volumeMounts:
@@ -111,7 +111,7 @@ spec:
       volumes:
       - name: dolphin-config-path
         configMap:
-          name: dolphin-config
+          name: {{ .Values.configMap.name | default "dolphin-config" }}
           defaultMode: 420
     {{- if eq .Values.env "kind" }}
       - name: log-volume
