@@ -11,7 +11,7 @@ imagePullSecrets: []
 controller:
   address: ""
   serviceName: dolphin-operator
-  namespace: "" # defaults to this chart's release namespace
+  namespace: "dolphin"  # defaults to this chart's release namespace
   grpcPort: 50051
 
 nftables:
