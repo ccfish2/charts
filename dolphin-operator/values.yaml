@@ -17,6 +17,11 @@ ingressController:
   loadbalancerMode: dedicated
 gatewayAPI:
   enabled: true
+webhookTls:
+  enabled: false
+  secretName: dolphin-webhook-tls
+  mountPath: /etc/dolphin/webhook-certs
+  port: 9444
 ingress:
   enabled: false
 autoscaling:

@@ -41,6 +41,12 @@ spec:
         - containerPort: 9553
           name: http
           protocol: TCP
+        {{- if .Values.webhookTls.enabled }}
+        - containerPort: {{ .Values.webhookTls.port }}
+          hostPort: {{ .Values.webhookTls.port }}
+          name: webhook
+          protocol: TCP
+        {{- end }}
         {{- if .Values.networkPolicyController.enabled }}
         - containerPort: {{ .Values.networkPolicyController.grpcPort }}
           name: np-grpc
@@ -70,7 +76,12 @@ spec:
         command:
         - /usr/bin/dolphin-operator
         - "--ingress-default-lb-mode={{ .Values.ingressController.loadbalancerMode | default "dedicated" }}"
-        - "--enable-gateway-api={{ .Values.gatewayAPI.enabled | default "true" }}"
+        - "--enable-gateway-api={{ .Values.gatewayAPI.enabled }}"
+        {{- if .Values.webhookTls.enabled }}
+        - "--webhook-enabled=true"
+        - "--webhook-port={{ .Values.webhookTls.port }}"
+        - "--webhook-cert-dir={{ .Values.webhookTls.mountPath }}"
+        {{- end }}
         {{- if .Values.networkPolicyController.enabled }}
         - "--enable-network-policy-controller=true"
         - "--network-policy-agent-listen-address={{ .Values.networkPolicyController.listenAddress }}"
@@ -98,6 +109,11 @@ spec:
           readOnly: true
         - name: log-volume
           mountPath: /tmp/logs
+        {{- if .Values.webhookTls.enabled }}
+        - name: webhook-certs
+          mountPath: {{ .Values.webhookTls.mountPath | quote }}
+          readOnly: true
+        {{- end }}
       dnsPolicy: ClusterFirst
       nodeSelector:
         kubernetes.io/os: linux
@@ -111,6 +127,11 @@ spec:
         configMap:
           name: {{ .Values.configMap.name | default "dolphin-config" }}
           defaultMode: 420
+    {{- if .Values.webhookTls.enabled }}
+      - name: webhook-certs
+        secret:
+          secretName: {{ .Values.webhookTls.secretName | quote }}
+    {{- end }}
     {{- if not .Values.persistence.enabled }}
       - name: log-volume
         hostPath:
