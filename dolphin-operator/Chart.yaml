@@ -1,6 +1,6 @@
 apiVersion: v2
 name: dolphin-operator
-description: Dolphin operator with centralized NetworkPolicy controller.
+description: Dolphin operator with centralized NetworkPolicy controller nftable manager implemented
 type: application
-version: 0.3.9
-appVersion: 1.17.5
+version: 0.3.10
+appVersion: 1.17.6
