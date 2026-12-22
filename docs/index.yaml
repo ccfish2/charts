@@ -3,10 +3,10 @@ entries:
   dolphin-node-agent:
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-21T18:59:21.337764-08:00"
+    created: "2026-12-21T19:33:33.932214-08:00"
     description: Node-local NetworkPolicy enforcement DaemonSet with Node Agent and
       Envoy sidecar.
-    digest: 4cde8e4235cd1041275a8f33e35fd456b5364bc2c94cb5460c9a6d10d63ce854
+    digest: ce49ac31d0ace5d3ed0c161e53056abab5674850e0dc79c21c045e78e4a1c04e
     name: dolphin-node-agent
     type: application
     urls:
@@ -15,7 +15,7 @@ entries:
   dolphin-operator:
   - apiVersion: v2
     appVersion: 1.17.5
-    created: "2026-12-21T18:59:21.349316-08:00"
+    created: "2026-12-21T19:33:33.942485-08:00"
     description: Dolphin operator with centralized NetworkPolicy controller.
     digest: de4224da0d15a1c6ba5afe074db053077ca8c3c56e4f7268e2e6cc230f4e3181
     name: dolphin-operator
@@ -25,7 +25,7 @@ entries:
     version: 0.3.9
   - apiVersion: v2
     appVersion: 1.17.4
-    created: "2026-12-21T18:59:21.349021-08:00"
+    created: "2026-12-21T19:33:33.941827-08:00"
     description: Dolphin operator with centralized NetworkPolicy controller.
     digest: 6b1cd58c46edbb26ac654a95f3a86cbcb3e822f15d93cd7e1b14234b03f0ecd1
     name: dolphin-operator
@@ -35,7 +35,7 @@ entries:
     version: 0.3.8
   - apiVersion: v2
     appVersion: 1.17.4
-    created: "2026-12-21T18:59:21.348703-08:00"
+    created: "2026-12-21T19:33:33.94138-08:00"
     description: Dolphin operator with centralized NetworkPolicy controller.
     digest: 65d2447547f488957a2c10bf901e207fef8a2ade3c143aeb62c55b16501e87af
     name: dolphin-operator
@@ -45,7 +45,7 @@ entries:
     version: 0.3.7
   - apiVersion: v2
     appVersion: 1.17.4
-    created: "2026-12-21T18:59:21.348426-08:00"
+    created: "2026-12-21T19:33:33.941095-08:00"
     description: Dolphin operator with centralized NetworkPolicy controller.
     digest: da1a79f17f63f7a392e7cf52b82ae196f243faece0f07b89c85637c3bba933e6
     name: dolphin-operator
@@ -55,7 +55,7 @@ entries:
     version: 0.3.6
   - apiVersion: v2
     appVersion: 1.17.4
-    created: "2026-12-21T18:59:21.348164-08:00"
+    created: "2026-12-21T19:33:33.940828-08:00"
     description: Dolphin operator with centralized NetworkPolicy controller.
     digest: 842efb1d2e6eaecaf80415f0d766a7962ce03bc346fa63c50d43eff5c8437bc8
     name: dolphin-operator
@@ -65,7 +65,7 @@ entries:
     version: 0.3.5
   - apiVersion: v2
     appVersion: 1.17.4
-    created: "2026-12-21T18:59:21.347912-08:00"
+    created: "2026-12-21T19:33:33.940562-08:00"
     description: Dolphin operator with optional node-local NetworkPolicy enforcement
       agent.
     digest: 1639ada0fbff8fbfb70f428f25e231fa60aeb139a3bd7554614974d24d0d13af
@@ -76,7 +76,7 @@ entries:
     version: 0.3.4
   - apiVersion: v2
     appVersion: 1.17.4
-    created: "2026-12-21T18:59:21.347539-08:00"
+    created: "2026-12-21T19:33:33.940204-08:00"
     description: Reorganization code for agent that enforce network polcies.
     digest: add84379cdecce9406846238dd96652808222be71c004ec9c6ebe0868ba8b3e5
     name: dolphin-operator
@@ -86,7 +86,7 @@ entries:
     version: 0.3.3
   - apiVersion: v2
     appVersion: 1.17.3
-    created: "2026-12-21T18:59:21.347372-08:00"
+    created: "2026-12-21T19:33:33.940031-08:00"
     description: Add DEC AddMissionWebHook and EventRecorder
     digest: 499165973d2c0bab5369f4d038b1b190eb53f4807ebef6265ecd5cc12f36080d
     name: dolphin-operator
@@ -96,7 +96,7 @@ entries:
     version: 0.3.2
   - apiVersion: v2
     appVersion: 1.17.2
-    created: "2026-12-21T18:59:21.346915-08:00"
+    created: "2026-12-21T19:33:33.939593-08:00"
     description: Fix hostnetwork enablement; Reject TCP/UDP Route enabling hostnetwork
     digest: 248290d98074786d7fa5fe17fef8c2eba27658b5b6741a1f775bc45a2e56aed0
     name: dolphin-operator
@@ -106,7 +106,7 @@ entries:
     version: 0.3.1
   - apiVersion: v2
     appVersion: 1.17.1
-    created: "2026-12-21T18:59:21.346701-08:00"
+    created: "2026-12-21T19:33:33.939358-08:00"
     description: Fix operator with tlsroute, tcproute, udproute test data
     digest: a11459edbfeb9d44ab6f97e2715b0a973c3d40cc419b8aa882a4edb86d4ada8b
     name: dolphin-operator
@@ -116,7 +116,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: 1.17.0
-    created: "2026-12-21T18:59:21.346446-08:00"
+    created: "2026-12-21T19:33:33.939085-08:00"
     description: Fix more for httproute wrong configuration cases
     digest: 5cef521570e5d496d573d3b4531fd5984ff8d875ee81d72e6a4553a355e2125e
     name: dolphin-operator
@@ -126,7 +126,7 @@ entries:
     version: 0.2.9
   - apiVersion: v2
     appVersion: 1.16.9
-    created: "2026-12-21T18:59:21.346266-08:00"
+    created: "2026-12-21T19:33:33.93881-08:00"
     description: Fix httproute wrong configuration error cases
     digest: 35cdf23141234129c4175cf124c5bee93824bd128090c49c66ee467a6c5ead42
     name: dolphin-operator
@@ -136,7 +136,7 @@ entries:
     version: 0.2.8
   - apiVersion: v2
     appVersion: 1.16.8
-    created: "2026-12-21T18:59:21.346008-08:00"
+    created: "2026-12-21T19:33:33.938601-08:00"
     description: Fix grpc/backendtlspolicy feature corner cases
     digest: 68a00e5428dae8e7a0adefa3f827eeef6d984938bee5a9fb280cf0440aee78e5
     name: dolphin-operator
@@ -146,7 +146,7 @@ entries:
     version: 0.2.7
   - apiVersion: v2
     appVersion: 1.16.7
-    created: "2026-12-21T18:59:21.345216-08:00"
+    created: "2026-12-21T19:33:33.938064-08:00"
     description: Fix gateway handle multiple https/tls ports
     digest: 47bf2f321992370521341f0c6266ad868a3d33dfd8524ade618bf2028123c23c
     name: dolphin-operator
@@ -156,7 +156,7 @@ entries:
     version: 0.2.6
   - apiVersion: v2
     appVersion: 1.16.6
-    created: "2026-12-21T18:59:21.344542-08:00"
+    created: "2026-12-21T19:33:33.937322-08:00"
     description: Refine gateway controller quality
     digest: cd22daaad97f2fd5e55d9cd1dacee3ef160477689a9d09ae52f4b0767bac63b1
     name: dolphin-operator
@@ -166,7 +166,7 @@ entries:
     version: 0.2.5
   - apiVersion: v2
     appVersion: 1.16.5
-    created: "2026-12-21T18:59:21.344279-08:00"
+    created: "2026-12-21T19:33:33.9371-08:00"
     description: Refine gateway controller quality
     digest: 83c2dfe1b800d0c77ac5c972e243e817488c7e927ac6c504141915ff9ce0b6df
     name: dolphin-operator
@@ -176,7 +176,7 @@ entries:
     version: 0.2.4
   - apiVersion: v2
     appVersion: 1.16.4
-    created: "2026-12-21T18:59:21.343997-08:00"
+    created: "2026-12-21T19:33:33.936841-08:00"
     description: fix ingress translator
     digest: fd6993247140847d65a0ba28738958b6721c2b39d3c77925bead4fdbdaa4a93f
     name: dolphin-operator
@@ -186,7 +186,7 @@ entries:
     version: 0.2.3
   - apiVersion: v2
     appVersion: 1.16.3
-    created: "2026-12-21T18:59:21.343717-08:00"
+    created: "2026-12-21T19:33:33.936584-08:00"
     description: fix ingress translator
     digest: 7b1266acca11f27aa90ed84b324e268da5e8b893809fae507dcd48bf833f6035
     name: dolphin-operator
@@ -196,7 +196,7 @@ entries:
     version: 0.2.2
   - apiVersion: v2
     appVersion: 1.16.3
-    created: "2026-12-21T18:59:21.343314-08:00"
+    created: "2026-12-21T19:33:33.936163-08:00"
     description: apply one operator instance on the cluster
     digest: af90978f9d5bcb60584fca3f3d7bc4ab5e1cd8d304d037f03741996eb077e146
     name: dolphin-operator
@@ -206,7 +206,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: 1.16.3
-    created: "2026-12-21T18:59:21.342974-08:00"
+    created: "2026-12-21T19:33:33.935875-08:00"
     description: ingress and gatewayapi operator apply dolphinenvoyconfig CR and convert
       them into ciliumenvoyconfig \ for data plane cilium envoy consume
     digest: 38e54005fb48e78b859ebeb0c8fc949e3baf38ae1da58bdc72e68c9fd714621e
@@ -217,7 +217,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: 1.16.2
-    created: "2026-12-21T18:59:21.342607-08:00"
+    created: "2026-12-21T19:33:33.93561-08:00"
     description: A Helm chart for Kubernetes dolphin operator
     digest: 8ad4947a17dc869fc617abf9e12eb657e6f50d45e4a6f1a200562732650433d8
     name: dolphin-operator
@@ -227,7 +227,7 @@ entries:
     version: 0.1.9
   - apiVersion: v2
     appVersion: 1.16.2
-    created: "2026-12-21T18:59:21.342315-08:00"
+    created: "2026-12-21T19:33:33.93541-08:00"
     description: A Helm chart for Kubernetes dolphin operator
     digest: dec716fd6db968a5d30815846c1fba57e85539511f781d5b39ba77d2d2002f4d
     name: dolphin-operator
@@ -237,7 +237,7 @@ entries:
     version: 0.1.8
   - apiVersion: v2
     appVersion: 1.16.1
-    created: "2026-12-21T18:59:21.341987-08:00"
+    created: "2026-12-21T19:33:33.935211-08:00"
     description: A Helm chart for Kubernetes dolphin operator
     digest: ff90accaf04296a37e27915e399af1f78e1c8a3ce241a438bd3a5840b56bce44
     name: dolphin-operator
@@ -247,7 +247,7 @@ entries:
     version: 0.1.7
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-21T18:59:21.340617-08:00"
+    created: "2026-12-21T19:33:33.93469-08:00"
     description: A Helm chart for Kubernetes dolphin operator
     digest: 7f14e7a2ac920ce3bd62a59bdd0da112bc8303a9c4569ef3a4f7e6e523f02a4f
     name: dolphin-operator
@@ -257,7 +257,7 @@ entries:
     version: 0.1.6
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-21T18:59:21.339895-08:00"
+    created: "2026-12-21T19:33:33.934235-08:00"
     description: A Helm chart for Kubernetes dolphin operator
     digest: 87eb9467dca53d08c7d95e85ddc47937c050420af5490820d8e5d763f1ff6f4f
     name: dolphin-operator
@@ -267,7 +267,7 @@ entries:
     version: 0.1.5
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-21T18:59:21.339034-08:00"
+    created: "2026-12-21T19:33:33.933889-08:00"
     description: A Helm chart for Kubernetes
     digest: c907a77cbe0f037c4c25e50d0d8ce0370ef99fe55baaee3988e1e3622b857ebd
     name: dolphin-operator
@@ -277,7 +277,7 @@ entries:
     version: 0.1.4
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-21T18:59:21.338743-08:00"
+    created: "2026-12-21T19:33:33.93358-08:00"
     description: A Helm chart for Kubernetes
     digest: cac21ac47b7ec56f128e6574e7c20d4d0a42678b3746986a1b41ecb93dbac911
     name: dolphin-operator
@@ -287,7 +287,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-21T18:59:21.338462-08:00"
+    created: "2026-12-21T19:33:33.933308-08:00"
     description: A Helm chart for Kubernetes
     digest: c28bf4267a8566b01b7b93746f96feef8bd8aaf42b58a69b3955211f61d79fa9
     name: dolphin-operator
@@ -297,7 +297,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-21T18:59:21.338235-08:00"
+    created: "2026-12-21T19:33:33.933027-08:00"
     description: A Helm chart for Kubernetes
     digest: 806f20ee015339d606424abf4a5acbdcafbace21d50f81162481cc6f87475e91
     name: dolphin-operator
@@ -308,7 +308,7 @@ entries:
   fullstack-app:
   - apiVersion: v2
     appVersion: 1.0.1
-    created: "2026-12-21T18:59:21.352279-08:00"
+    created: "2026-12-21T19:33:33.94502-08:00"
     description: Helm chart for Django Full Stack Application
     digest: 331fb271df2445dac8ec83b461a49df681d3a163c146658bc97e95f252f69b90
     name: fullstack-app
@@ -318,7 +318,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-21T18:59:21.352139-08:00"
+    created: "2026-12-21T19:33:33.944865-08:00"
     description: Helm chart for Django Full Stack Application
     digest: 68d04f082b0e98ac6f1679f70dd1307787bc1fb5e9f3e745841fa989f8b9a383
     name: fullstack-app
@@ -328,7 +328,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-21T18:59:21.351998-08:00"
+    created: "2026-12-21T19:33:33.94471-08:00"
     description: Helm chart for Django Full Stack Application
     digest: 1e5edcc6275b20031b6e4726a8b038240196b98bfc521ac8df32c2aeddf7bcb1
     name: fullstack-app
@@ -338,7 +338,7 @@ entries:
     version: 0.1.9
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-21T18:59:21.351855-08:00"
+    created: "2026-12-21T19:33:33.944553-08:00"
     description: Helm chart for Django Full Stack Application
     digest: 0751d8c1f619bd823fc62054e8b7bf6e410aa73b48e2920a5af13792dfeda719
     name: fullstack-app
@@ -348,7 +348,7 @@ entries:
     version: 0.1.8
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-21T18:59:21.3517-08:00"
+    created: "2026-12-21T19:33:33.944385-08:00"
     description: Helm chart for Django Full Stack Application
     digest: 960956195f792a2c8d096ef2f44f67a28462c86863d233fde69fe114544c4e8d
     name: fullstack-app
@@ -358,7 +358,7 @@ entries:
     version: 0.1.7
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-21T18:59:21.35154-08:00"
+    created: "2026-12-21T19:33:33.944225-08:00"
     description: Helm chart for Django Full Stack Application
     digest: c832edcdd13d93e0da02f32f58ffd49667a4142b47af068f2eae0217582d5353
     name: fullstack-app
@@ -368,7 +368,7 @@ entries:
     version: 0.1.6
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-21T18:59:21.351363-08:00"
+    created: "2026-12-21T19:33:33.944064-08:00"
     description: Helm chart for Django Full Stack Application
     digest: 895966823fe14fac2e59b9633eba8e7f39a8054bb7c3894dd49867538f786742
     name: fullstack-app
@@ -378,7 +378,7 @@ entries:
     version: 0.1.5
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-21T18:59:21.350903-08:00"
+    created: "2026-12-21T19:33:33.943895-08:00"
     description: Helm chart for Django Full Stack Application
     digest: 54c36a3604aea193d78201197dba3303aa8d98e9e651d8eef6cff1ebaae33118
     name: fullstack-app
@@ -388,7 +388,7 @@ entries:
     version: 0.1.3
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-21T18:59:21.350452-08:00"
+    created: "2026-12-21T19:33:33.943735-08:00"
     description: Helm chart for Django Full Stack Application
     digest: 2db5033c5290b828ff37160b2f9758e124fdbdd9a5556abeca8d8ba7ab013377
     name: fullstack-app
@@ -398,7 +398,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-21T18:59:21.34977-08:00"
+    created: "2026-12-21T19:33:33.943257-08:00"
     description: Helm chart for Django Full Stack Application
     digest: f4bf36264b4db986f48d49a36400f090fcdce4be499806067b2936d2148df105
     name: fullstack-app
@@ -408,7 +408,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-21T18:59:21.349542-08:00"
+    created: "2026-12-21T19:33:33.942789-08:00"
     description: Helm chart for Django Full Stack Application
     digest: e3d4b96cde0b11531170cb514c7c64bbb8ede11746048ce6e7a18998edbf3644
     name: fullstack-app
@@ -416,4 +416,4 @@ entries:
     urls:
     - https://ccfish2.github.io/charts/fullstack-app-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-21T18:59:21.337043-08:00"
+generated: "2026-12-21T19:33:33.931771-08:00"
