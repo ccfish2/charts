@@ -14,6 +14,21 @@ controller:
   namespace: "dolphin"  # defaults to this chart's release namespace
   grpcPort: 50051
 
+# Exactly one L3/L4 enforcement backend is selected per Node Agent process.
+# eBPF is the target/default backend. Until agent/ebpf is implemented, applying
+# a policy in this mode reports an explicit error; it never falls back to nftables.
+enforcement:
+  backend: ebpf
+  ebpf:
+    bpffsPath: /sys/fs/bpf
+    kernelBTFPath: /sys/kernel/btf
+    pinPath: /sys/fs/bpf/dolphin
+    capabilities:
+      - BPF
+      - PERFMON
+      - NET_ADMIN
+      - SYS_RESOURCE
+
 nftables:
   binary: nft
   dryRun: false
@@ -31,7 +46,7 @@ envoy:
 
 resources: {}
 
-# The agent needs host networking and NET_ADMIN to manage host nftables.
+# The agent needs host networking for node-local dataplane attachment and enforcement.
 hostNetwork: true
 priorityClassName: system-node-critical
 terminationGracePeriodSeconds: 30

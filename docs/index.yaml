@@ -3,6 +3,16 @@ entries:
   dolphin-node-agent:
   - apiVersion: v2
     appVersion: 0.1.0
+    created: "2026-12-23T15:31:00-08:00"
+    description: Node Agent DaemonSet with selectable eBPF or nftables backend and Envoy sidecar.
+    digest: 538c94fb2e2cb60c490d8730d50784ffe0ab8911d12e975b48132e3443e19fc1
+    name: dolphin-node-agent
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-node-agent-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 0.1.0
     created: "2026-12-22T12:19:48.818411-08:00"
     description: Node-local NetworkPolicy enforcement DaemonSet with Node Agent and
       Envoy sidecar.
@@ -13,6 +23,16 @@ entries:
     - https://ccfish2.github.io/charts/dolphin-node-agent-0.1.0.tgz
     version: 0.1.0
   dolphin-operator:
+  - apiVersion: v2
+    appVersion: 1.17.6
+    created: "2026-12-23T15:31:00-08:00"
+    description: Dolphin operator with centralized NetworkPolicy controller nftable manager implemented
+    digest: 6b71b7e1cf7fafddfcae4f2be9f3b69a21af97a84c8a41f6379609abe311b338
+    name: dolphin-operator
+    type: application
+    urls:
+    - https://ccfish2.github.io/charts/dolphin-operator-0.3.11.tgz
+    version: 0.3.11
   - apiVersion: v2
     appVersion: 1.17.6
     created: "2026-12-22T12:19:48.826154-08:00"

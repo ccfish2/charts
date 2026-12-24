@@ -39,3 +39,16 @@ helm package dolphin-node-agent --destination docs/dolphin-node-agent
 helm repo index docs/dolphin-node-agent \
   --url https://ccfish2.github.io/charts/dolphin-node-agent
 ```
+## NetworkPolicy components
+
+The NetworkPolicy deployment uses two independent Helm releases:
+
+1. `dolphin-operator` runs the centralized policy controller and exposes the
+   Node Agent gRPC service (default port 50051).
+2. `dolphin-node-agent` runs one Node Agent Pod per Linux node, with the
+   selected `ebpf` or `nftables` enforcement backend and an Envoy sidecar.
+
+Install the operator first, then the node-agent chart. The node-agent chart
+defaults to `enforcement.backend=ebpf`; the current eBPF manager is a fail-closed
+scaffold and is not ready for live enforcement yet. Use
+`--set enforcement.backend=nftables` for the currently implemented backend.

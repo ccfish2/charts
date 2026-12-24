@@ -1,5 +1,9 @@
 {{- if not .Values.hostNetwork -}}
-{{- fail "hostNetwork must be true because the Node Agent manages host nftables" -}}
+{{- fail "hostNetwork must be true because the Node Agent manages host dataplane hooks" -}}
+{{- end -}}
+{{- $backend := default "ebpf" .Values.enforcement.backend -}}
+{{- if not (has $backend (list "ebpf" "nftables")) -}}
+{{- fail "enforcement.backend must be either ebpf or nftables" -}}
 {{- end -}}
 {{- $controllerNamespace := default .Release.Namespace .Values.controller.namespace -}}
 {{- $controllerAddress := .Values.controller.address -}}
@@ -55,6 +59,10 @@ spec:
                   fieldPath: spec.nodeName
             - name: CONTROLLER_ADDRESS
               value: {{ $controllerAddress | quote }}
+            - name: NODE_AGENT_BACKEND
+              value: {{ $backend | quote }}
+            - name: EBPF_PIN_PATH
+              value: {{ .Values.enforcement.ebpf.pinPath | quote }}
             - name: NFT_BINARY
               value: {{ .Values.nftables.binary | quote }}
             - name: NFTABLES_DRY_RUN
@@ -67,7 +75,20 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]
-              add: ["NET_ADMIN"]
+              add:
+                {{- if eq $backend "ebpf" }}
+                {{- toYaml .Values.enforcement.ebpf.capabilities | nindent 16 }}
+                {{- else }}
+                - NET_ADMIN
+                {{- end }}
+          {{- if eq $backend "ebpf" }}
+          volumeMounts:
+            - name: bpffs
+              mountPath: /sys/fs/bpf
+            - name: kernel-btf
+              mountPath: /sys/kernel/btf
+              readOnly: true
+          {{- end }}
           {{- with .Values.resources }}
           resources:
             {{- toYaml . | nindent 12 }}
@@ -93,12 +114,24 @@ spec:
               mountPath: /etc/envoy
               readOnly: true
         {{- end }}
-      {{- if .Values.envoy.enabled }}
+      {{- if or (eq $backend "ebpf") .Values.envoy.enabled }}
       volumes:
+        {{- if eq $backend "ebpf" }}
+        - name: bpffs
+          hostPath:
+            path: {{ .Values.enforcement.ebpf.bpffsPath }}
+            type: DirectoryOrCreate
+        - name: kernel-btf
+          hostPath:
+            path: {{ .Values.enforcement.ebpf.kernelBTFPath }}
+            type: Directory
+        {{- end }}
+      {{- if .Values.envoy.enabled }}
         - name: envoy-bootstrap
           configMap:
             name: {{ include "dolphin-node-agent.fullname" . }}-envoy
             items:
               - key: envoy.yaml
                 path: envoy.yaml
+      {{- end }}
       {{- end }}
