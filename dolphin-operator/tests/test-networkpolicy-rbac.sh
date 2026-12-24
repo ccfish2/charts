@@ -21,5 +21,17 @@ missing = {"get", "list", "watch"} - verbs
 if missing:
     raise SystemExit(f"NetworkPolicy RBAC is missing verbs: {sorted(missing)}")
 
-print("NetworkPolicy cache RBAC is present")
+for resource in ("ciliumnetworkpolicies", "ciliumclusterwidenetworkpolicies"):
+    cilium_rule = re.search(
+        rf'(?m)^- apiGroups: \["cilium\.io"\]\n[ \t]+resources:\n(?:[ \t]+- [^\n]+\n)+[ \t]+verbs: \[([^\]]+)\]',
+        manifest,
+    )
+    if cilium_rule is None or resource not in cilium_rule.group(0):
+        raise SystemExit(f"rendered ClusterRole is missing cilium.io/{resource} RBAC")
+    cilium_verbs = set(re.findall(r'"([^"]+)"', cilium_rule.group(1)))
+    missing = {"get", "list", "watch"} - cilium_verbs
+    if missing:
+        raise SystemExit(f"Cilium RBAC for {resource} is missing verbs: {sorted(missing)}")
+
+print("NetworkPolicy and Cilium NetworkPolicy cache RBAC is present")
 PY

@@ -340,6 +340,11 @@ rules:
 - apiGroups: ["policy.networking.k8s.io"]
   resources: ["clusternetworkpolicies"]
   verbs: ["get", "list", "watch"]
+- apiGroups: ["cilium.io"]
+  resources:
+  - ciliumnetworkpolicies
+  - ciliumclusterwidenetworkpolicies
+  verbs: ["get", "list", "watch"]
 - apiGroups: ["gateway.networking.k8s.io"]
   resources: ["httproutes"]
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
