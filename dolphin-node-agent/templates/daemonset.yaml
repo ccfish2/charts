@@ -83,6 +83,9 @@ spec:
                 {{- end }}
           {{- if eq $backend "ebpf" }}
           volumeMounts:
+            - name: bpf-fs
+              mountPath: /sys/fs/bpf
+              mountPropagation: HostToContainer
             - name: bpffs
               mountPath: /sys/fs/bpf
             - name: kernel-btf
@@ -117,6 +120,11 @@ spec:
       {{- if or (eq $backend "ebpf") .Values.envoy.enabled }}
       volumes:
         {{- if eq $backend "ebpf" }}
+        volumes:
+        - name: bpf-fs
+          hostPath:
+            path: /sys/fs/bpf
+            type: Directory
         - name: bpffs
           hostPath:
             path: {{ .Values.enforcement.ebpf.bpffsPath }}
