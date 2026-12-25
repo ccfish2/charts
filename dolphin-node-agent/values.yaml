@@ -15,17 +15,19 @@ controller:
   grpcPort: 50051
 
 # Exactly one L3/L4 enforcement backend is selected per Node Agent process.
-# eBPF is the target/default backend. Until agent/ebpf is implemented, applying
-# a policy in this mode reports an explicit error; it never falls back to nftables.
+# eBPF is the target/default backend. Current CO-RE TC loader attaches pass-through
+# hooks; non-empty policy snapshots are rejected until policy translation is complete.
 enforcement:
   backend: ebpf
   ebpf:
     bpffsPath: /sys/fs/bpf
     kernelBTFPath: /sys/kernel/btf
     pinPath: /sys/fs/bpf/dolphin
+    # Ubuntu 20.04 / Linux 5.4 lacks CAP_BPF and CAP_PERFMON. SYS_ADMIN
+    # is required by the BPF syscall on these older kernels. On newer kernels,
+    # operators may override this list with BPF and PERFMON instead.
     capabilities:
-      - BPF
-      - PERFMON
+      - SYS_ADMIN
       - NET_ADMIN
       - SYS_RESOURCE
 

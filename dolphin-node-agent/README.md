@@ -67,3 +67,16 @@ Run `tests/test-backend-rendering.sh` with Helm and PyYAML installed. It
 checks that the default render selects eBPF with the expected BPF capabilities
 and host mounts, while an explicit nftables render selects only NET_ADMIN and
 removes the eBPF mounts.
+
+
+### eBPF backend status
+
+The Node Agent image compiles and ships a CO-RE TC object for the selected
+architecture. The current loader attaches pass-through ingress/egress programs
+to host-side workload veth interfaces. Non-empty policy snapshots are
+rejected until the L3/L4 policy compiler is implemented; this backend is not
+yet a functional NetworkPolicy enforcement replacement for nftables.
+
+For Linux 5.4 kernels, the default capability list uses `SYS_ADMIN` because
+`CAP_BPF` and `CAP_PERFMON` are not available there. Newer kernels can override
+`enforcement.ebpf.capabilities` with the narrower capabilities they support.
