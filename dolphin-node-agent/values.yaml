@@ -1,7 +1,7 @@
 # Node Agent image. Publish a multi-architecture image for linux/amd64 and linux/arm64.
 image:
   repository: docker.io/jimin1/dolphin-node-agent
-  tag: acf72c1-dev-wip
+  tag: 4a7092b-dev-wip
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []

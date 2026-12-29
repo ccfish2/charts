@@ -1,6 +1,6 @@
 apiVersion: v2
 name: dolphin-node-agent
-description: Node-local NetworkPolicy enforcement DaemonSet with Node Agent and Envoy sidecar.
+description: Node-local NetworkPolicy enforcement (ebpf and nftable) DaemonSet with Node Agent and Envoy sidecar.
 type: application
-version: 0.1.2
-appVersion: "0.1.0"
+version: 0.1.3
+appVersion: "0.1.1"
